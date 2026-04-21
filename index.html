@@ -1,0 +1,375 @@
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;500&display=swap');
+
+#bday-wrap{
+  width:100%;
+  min-height:600px;
+  background:#080818;
+  position:relative;
+  overflow:hidden;
+  font-family:'Poppins',sans-serif;
+  border-radius:20px;
+}
+
+#star-cv{position:absolute;top:0;left:0;width:100%;height:100%;z-index:0}
+
+.sc{
+  position:absolute;top:0;left:0;width:100%;min-height:600px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  z-index:10;opacity:0;pointer-events:none;
+  transition:opacity 0.7s ease;
+  padding:24px 20px;text-align:center;
+}
+.sc.on{opacity:1;pointer-events:all}
+
+.fp{
+  position:absolute;pointer-events:none;z-index:1;
+  border-radius:50%;animation:fup linear infinite;
+}
+@keyframes fup{
+  0%{transform:translateY(620px) rotate(0deg);opacity:.8}
+  100%{transform:translateY(-40px) rotate(360deg);opacity:0}
+}
+
+/* ── S1 LANDING ── */
+#s1{background:radial-gradient(ellipse at 50% 40%,rgba(120,60,200,.35) 0%,transparent 70%)}
+.s1-ico{font-size:52px;animation:pulse 2s ease-in-out infinite;margin-bottom:16px;display:block}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+.s1-title{
+  font-family:'Dancing Script',cursive;font-size:2.1em;line-height:1.3;
+  background:linear-gradient(135deg,#ffb6e6,#c4a8ff,#87ceeb);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  margin-bottom:12px;
+  filter:drop-shadow(0 0 12px rgba(200,150,255,.6));
+}
+.s1-sub{font-size:.95em;color:#d4b8ff;margin-bottom:32px;opacity:.9}
+.btn-go{
+  background:linear-gradient(135deg,#b57bee,#e87fc5);
+  border:none;color:#fff;padding:14px 36px;border-radius:50px;
+  font-size:1em;font-family:'Poppins',sans-serif;cursor:pointer;
+  box-shadow:0 0 28px rgba(180,100,255,.5);
+  animation:bpulse 2s ease-in-out infinite;letter-spacing:.5px;
+}
+@keyframes bpulse{
+  0%,100%{box-shadow:0 0 28px rgba(180,100,255,.5)}
+  50%{box-shadow:0 0 50px rgba(180,100,255,.85)}
+}
+.btn-go:active{transform:scale(.96)}
+
+/* ── S2 MEMORY ── */
+#s2{background:radial-gradient(ellipse at 50% 40%,rgba(60,100,200,.3) 0%,transparent 70%)}
+.mem-card{
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);
+  border-radius:22px;padding:32px 28px;width:100%;max-width:320px;
+  position:relative;overflow:hidden;
+  animation:cardIn .9s ease forwards;
+}
+@keyframes cardIn{
+  from{transform:rotateY(-80deg) scale(.85);opacity:0}
+  to{transform:rotateY(0deg) scale(1);opacity:1}
+}
+.mem-card::before{
+  content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;
+  background:radial-gradient(circle,rgba(150,100,255,.09) 0%,transparent 60%);
+  animation:spin 5s linear infinite;pointer-events:none;
+}
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+.page-line{
+  position:absolute;right:0;top:0;bottom:0;width:24px;
+  background:linear-gradient(to right,transparent,rgba(196,168,255,.12));
+  border-left:1px solid rgba(196,168,255,.2);
+}
+.mem-date{
+  font-family:'Dancing Script',cursive;font-size:2.2em;color:#c4a8ff;
+  margin-bottom:10px;
+  filter:drop-shadow(0 0 12px rgba(196,168,255,.6));
+}
+.mem-star{font-size:26px;margin-bottom:14px;display:block}
+.mem-txt{font-size:1em;color:#e8d4ff;line-height:1.7}
+.mem-sub{font-size:.88em;color:#b8a0e0;margin-top:10px}
+
+/* ── S3 APPRECIATION ── */
+#s3{background:radial-gradient(ellipse at 50% 40%,rgba(220,80,150,.22) 0%,transparent 70%)}
+.app-title{
+  font-family:'Dancing Script',cursive;font-size:1.8em;color:#ffb6d9;
+  margin-bottom:24px;
+  filter:drop-shadow(0 0 10px rgba(255,182,217,.5));
+}
+.tw-line{
+  font-size:.92em;color:#f0d8f0;line-height:1.9;margin-bottom:12px;
+  overflow:hidden;white-space:normal;
+  border-right:2px solid #ffb6d9;
+  animation:tw 2.5s steps(55) forwards, blink .7s step-end infinite;
+  width:0;opacity:0;
+  max-width:320px;text-align:left;
+}
+.tw-line.l2{animation-delay:2.8s}
+.tw-line.l3{animation-delay:5.6s}
+@keyframes tw{from{width:0;opacity:1}to{width:100%;opacity:1}}
+@keyframes blink{50%{border-color:transparent}}
+
+/* ── S4 COUNTDOWN ── */
+#s4{background:radial-gradient(ellipse at 50% 40%,rgba(255,100,50,.2) 0%,transparent 70%)}
+.ring{
+  position:absolute;width:180px;height:180px;border-radius:50%;
+  border:2px solid rgba(255,150,100,.3);
+  animation:ringEx 1.5s ease-out infinite;pointer-events:none;
+}
+@keyframes ringEx{
+  from{transform:scale(.5);opacity:.8}
+  to{transform:scale(2.2);opacity:0}
+}
+.bup-txt{font-size:1.2em;color:#ffd4b8;margin-bottom:30px;animation:hb .8s ease-in-out infinite}
+@keyframes hb{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+.cd-num{
+  font-family:'Dancing Script',cursive;font-size:5em;color:#ffaa88;
+  filter:drop-shadow(0 0 28px rgba(255,170,136,.8));
+  animation:zc .5s ease;min-height:90px;
+  display:flex;align-items:center;justify-content:center;
+}
+@keyframes zc{from{transform:scale(2);opacity:0}to{transform:scale(1);opacity:1}}
+
+/* ── S5 BIRTHDAY ── */
+#s5{background:radial-gradient(ellipse at 50% 30%,rgba(255,50,100,.2) 0%,transparent 70%);z-index:15}
+.bday-ico{font-size:44px;animation:bounce 1s ease infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.bday-title{
+  font-family:'Dancing Script',cursive;font-size:2.5em;line-height:1.2;
+  background:linear-gradient(135deg,#ff6bb5,#ffd700,#ff6bb5);background-size:200%;
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  animation:shT 2s linear infinite, tA 1s ease forwards;
+  margin:10px 0 20px;
+}
+@keyframes shT{from{background-position:-200%}to{background-position:200%}}
+@keyframes tA{from{transform:scale(.5) rotate(-5deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+.bday-msg{
+  max-width:320px;font-size:.88em;color:#f8d0ff;line-height:1.9;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,200,255,.2);
+  border-radius:18px;padding:20px 22px;margin-bottom:20px;
+}
+.bday-msg .ln{margin-bottom:8px}
+
+/* FLIP CARD */
+.flip-wrap{perspective:900px;width:260px;height:130px;cursor:pointer;margin:0 auto}
+.flip-in{
+  width:100%;height:100%;
+  transition:transform .8s cubic-bezier(.4,0,.2,1);
+  transform-style:preserve-3d;position:relative;
+}
+.flip-wrap.flipped .flip-in{transform:rotateY(180deg)}
+.ff,.fb{
+  position:absolute;width:100%;height:100%;border-radius:16px;
+  backface-visibility:hidden;display:flex;align-items:center;justify-content:center;
+  padding:14px;text-align:center;
+}
+.ff{
+  background:linear-gradient(135deg,rgba(160,80,220,.4),rgba(220,80,160,.4));
+  border:1px solid rgba(255,180,255,.3);color:#f0d0ff;font-size:.9em;
+}
+.fb{
+  background:linear-gradient(135deg,rgba(255,100,150,.4),rgba(255,200,100,.4));
+  border:1px solid rgba(255,220,180,.3);color:#fff0d0;
+  transform:rotateY(180deg);
+  font-family:'Dancing Script',cursive;font-size:1.05em;font-weight:600;
+}
+
+/* CONFETTI & BALLOONS */
+.conf{
+  position:absolute;pointer-events:none;z-index:50;
+  animation:cf linear forwards;
+}
+@keyframes cf{
+  0%{transform:translateY(-10px) rotate(0deg);opacity:1}
+  100%{transform:translateY(650px) rotate(720deg);opacity:0}
+}
+.bal{
+  position:absolute;pointer-events:none;z-index:40;
+  font-size:32px;animation:br linear forwards;
+}
+@keyframes br{
+  from{transform:translateY(650px) rotate(-5deg);opacity:.9}
+  to{transform:translateY(-40px) rotate(5deg);opacity:0}
+}
+
+/* NAV DOTS */
+.dots{
+  position:absolute;bottom:16px;left:50%;transform:translateX(-50%);
+  display:flex;gap:7px;z-index:999;
+}
+.dot{
+  width:7px;height:7px;border-radius:50%;
+  background:rgba(255,255,255,.22);transition:all .3s;
+}
+.dot.on{background:#d4a8ff;transform:scale(1.45);box-shadow:0 0 7px rgba(212,168,255,.8)}
+
+/* NEXT BTN */
+.btn-nx{
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);
+  color:#f0d8ff;padding:11px 28px;border-radius:50px;
+  font-size:.88em;font-family:'Poppins',sans-serif;cursor:pointer;
+  margin-top:22px;transition:all .3s;
+}
+.btn-nx:active{transform:scale(.96);background:rgba(200,150,255,.25)}
+</style>
+
+<div id="bday-wrap">
+  <canvas id="star-cv"></canvas>
+
+  <div class="sc on" id="s1">
+    <span class="s1-ico">🦋</span>
+    <div class="s1-title">Hey… aaj ek bohat<br>special din hai 👀</div>
+    <div class="s1-sub">Aur ye surprise sirf tumhare liye hai ✨</div>
+    <button class="btn-go" onclick="go(2)">Click to Begin 💌</button>
+  </div>
+
+  <div class="sc" id="s2">
+    <div class="mem-card">
+      <div class="page-line"></div>
+      <span class="mem-star">✨</span>
+      <div class="mem-date">27 April ✨</div>
+      <div class="mem-txt">Remember this day…</div>
+      <div class="mem-sub">Ek aisa din jo hamesha special rahega 🤍</div>
+    </div>
+    <button class="btn-nx" onclick="go(3)">Continue →</button>
+  </div>
+
+  <div class="sc" id="s3">
+    <div class="app-title">✨ Kuch tumhare baare mein…</div>
+    <div class="tw-line l1">Tum un logon mein se ho jo life ko beautiful bana dete hain ✨</div>
+    <div class="tw-line l2">Tumhari smile, tumhari vibe — sab bohat special hai 🤍</div>
+    <div class="tw-line l3">Tum deserve karti ho duniya ki saari khushiyan 🌸</div>
+    <button class="btn-nx" id="b3" onclick="go(4)" style="opacity:0;transition:opacity .5s">Aur ab… 👇</button>
+  </div>
+
+  <div class="sc" id="s4">
+    <div class="ring"></div>
+    <div class="ring" style="animation-delay:.5s"></div>
+    <div class="bup-txt">Aur ab… sabse important part 👇</div>
+    <div class="cd-num" id="cdn">3</div>
+  </div>
+
+  <div class="sc" id="s5">
+    <span class="bday-ico">🎂</span>
+    <div class="bday-title">HAPPY BIRTHDAY<br>YASHU! 🦋❤️</div>
+    <div class="bday-msg">
+      <div class="ln">Rabb kare tumhari life hamesha khushiyon,</div>
+      <div class="ln">hasi, aur pyare moments se bhari rahe ✨</div>
+      <div class="ln">Tum jo chaho wo tumhe mile, aur har naya din</div>
+      <div class="ln">aur bhi khoobsurat ho 🤍</div>
+      <div class="ln" style="margin-top:10px;color:#ffd4a8">Stay happy, stay blessed, always keep smiling 🌸</div>
+    </div>
+    <div class="flip-wrap" id="fc" onclick="this.classList.toggle('flipped')">
+      <div class="flip-in">
+        <div class="ff">💌 One Last Thing…<br><span style="font-size:.78em;opacity:.7">(tap to open)</span></div>
+        <div class="fb">Thank you for being in my life ❤️<br><span style="font-size:.72em;margin-top:6px;display:block;color:#ffe0b0">— Always yours 🌸</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dots">
+    <div class="dot on" id="d1"></div>
+    <div class="dot" id="d2"></div>
+    <div class="dot" id="d3"></div>
+    <div class="dot" id="d4"></div>
+    <div class="dot" id="d5"></div>
+  </div>
+</div>
+
+<script>
+const wrap=document.getElementById('bday-wrap');
+const cvs=document.getElementById('star-cv');
+const ctx=cvs.getContext('2d');
+let stars=[],cur=1;
+
+function sz(){cvs.width=wrap.offsetWidth;cvs.height=wrap.offsetHeight||600}
+sz();
+
+function initS(){
+  stars=[];
+  for(let i=0;i<160;i++)stars.push({
+    x:Math.random()*cvs.width,y:Math.random()*cvs.height,
+    r:Math.random()*1.6+.3,ph:Math.random()*Math.PI*2,sp:Math.random()*.006+.002
+  });
+}
+initS();
+
+function drawS(t){
+  ctx.clearRect(0,0,cvs.width,cvs.height);
+  ctx.fillStyle='#080818';ctx.fillRect(0,0,cvs.width,cvs.height);
+  stars.forEach(s=>{
+    const a=.35+.65*Math.abs(Math.sin(t*.001*s.sp*1000+s.ph));
+    ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+    ctx.fillStyle=`rgba(255,240,255,${a})`;ctx.fill();
+  });
+  requestAnimationFrame(drawS);
+}
+requestAnimationFrame(drawS);
+
+let ptimer=setInterval(()=>{
+  const p=document.createElement('div');
+  p.className='fp';
+  const sz=Math.random()*7+3;
+  const cols=['#ffb6e6','#c4a8ff','#87ceeb','#ffd700','#ff9de2','#a8ffd4'];
+  p.style.cssText=`left:${Math.random()*95}%;width:${sz}px;height:${sz}px;background:${cols[Math.random()*6|0]};opacity:${Math.random()*.5+.2};animation-duration:${Math.random()*7+6}s;animation-delay:${Math.random()*3}s`;
+  wrap.appendChild(p);
+  setTimeout(()=>p.remove(),13000);
+},700);
+
+function go(n){
+  document.getElementById('s'+cur).classList.remove('on');
+  document.getElementById('s'+n).classList.add('on');
+  for(let i=1;i<=5;i++)document.getElementById('d'+i).classList.toggle('on',i===n);
+  cur=n;
+  if(n===3)startTW();
+  if(n===4)startCD();
+  if(n===5)startBday();
+}
+
+function startTW(){
+  const ls=document.querySelectorAll('.tw-line');
+  ls.forEach(l=>{l.style.width='0';l.style.opacity='0';l.style.animation='none'});
+  setTimeout(()=>{
+    ls.forEach((l,i)=>{
+      l.style.animation=`tw 2.5s steps(60) ${i*2.8}s forwards, blink .7s ${i*2.8}s step-end infinite`;
+    });
+    setTimeout(()=>{const b=document.getElementById('b3');if(b)b.style.opacity='1'},9500);
+  },100);
+}
+
+function startCD(){
+  const el=document.getElementById('cdn');let c=3;
+  el.textContent=c;el.style.animation='zc .5s ease';
+  const iv=setInterval(()=>{
+    c--;el.style.animation='none';void el.offsetWidth;el.style.animation='zc .5s ease';
+    if(c>0){el.textContent=c}
+    else{clearInterval(iv);el.textContent='🎉';setTimeout(()=>go(5),700)}
+  },1000);
+}
+
+function startBday(){boom();bals();setInterval(boom,4500);setInterval(bals,5500)}
+
+function boom(){
+  const cols=['#ff6bb5','#ffd700','#c4a8ff','#87ceeb','#ff9de2','#7dffb6','#ffaa44','#44ddff'];
+  for(let i=0;i<100;i++){
+    setTimeout(()=>{
+      const c=document.createElement('div');c.className='conf';
+      c.style.cssText=`left:${Math.random()*100}%;top:-8px;background:${cols[Math.random()*8|0]};width:${Math.random()*9+4}px;height:${Math.random()*9+4}px;border-radius:${Math.random()>.5?'50%':'2px'};animation-duration:${Math.random()*3+2}s`;
+      wrap.appendChild(c);setTimeout(()=>c.remove(),5500);
+    },i*30);
+  }
+}
+
+function bals(){
+  const em=['🎈','🎉','🎊','🌸','💖','⭐','✨','🎁'];
+  for(let i=0;i<6;i++){
+    setTimeout(()=>{
+      const b=document.createElement('div');b.className='bal';
+      b.textContent=em[Math.random()*8|0];
+      b.style.cssText=`left:${Math.random()*88+5}%;animation-duration:${Math.random()*5+8}s;animation-delay:${Math.random()*1.5}s`;
+      wrap.appendChild(b);setTimeout(()=>b.remove(),14000);
+    },i*350);
+  }
+}
+</script>
